@@ -46,7 +46,6 @@ function extractDbNameFromUri(uri: string): string | null {
 
 function sanitizeDbError(err: unknown): string {
   const msg = err instanceof Error ? err.message : String(err || 'Unknown database error');
-  // Redact any embedded credentials in URLs if present
   return msg.replace(/mongodb(?:\+srv)?:\/\/[^@\s]+@/gi, 'mongodb://***@').slice(0, 240);
 }
 
@@ -59,7 +58,6 @@ export interface DbResolvedConfig {
 }
 
 export function resolveMongoConfig(): DbResolvedConfig {
-  // Re-load .env lazily without overriding runtime Secrets injected into process.env
   dotenv.config({ override: false });
 
   const isProductionRuntime =

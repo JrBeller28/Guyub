@@ -2,6 +2,7 @@ import { apiFetch } from './apiInterceptor';
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, useAnimation } from 'motion/react';
 import { icons } from './App';
+import { resolveAgeInYears } from './utils/demographics';
 
 export const CuteMascot = ({ isFocusedPassword }: { isFocusedPassword?: boolean }) => {
   return (
@@ -115,7 +116,7 @@ export function Login({ onLogin, onNavRegister, initialNotice }: any) {
   };
 
   return (
-      <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md">
+      <div className="gr-auth-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md">
         <CuteMascot isFocusedPassword={isFocusedPassword} />
         <div className="text-center mb-8">
           <div className="inline-block bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">
@@ -207,10 +208,8 @@ export function Register({ onRegister, onNavLogin }: any) {
   }, [blok, nomorRumah, registeredHouses]);
 
   const calculateAge = (dob: string) => {
-    if (!dob) return '';
-    const diff_ms = Date.now() - new Date(dob).getTime();
-    const age_dt = new Date(diff_ms); 
-    return Math.abs(age_dt.getUTCFullYear() - 1970).toString();
+    const age = resolveAgeInYears(undefined, dob);
+    return age >= 0 ? String(age) : '';
   };
 
   const handleTglLahirChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -256,7 +255,7 @@ export function Register({ onRegister, onNavLogin }: any) {
   };
 
   return (
-      <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md">
+      <div className="gr-auth-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md">
         <CuteMascot isFocusedPassword={isFocusedPassword} />
         <div className="text-center mb-6">
           <div className="inline-block bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">
